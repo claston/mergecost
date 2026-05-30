@@ -1,0 +1,4 @@
+id,provider,model,repoPath,repoName,branch,startedAt,endedAt,inputTokens,outputTokens,cacheTokens,reasoningTokens,totalTokens,estimatedCostUsd
+sess_001,claude_code,claude-sonnet-4.5,/Users/clayton/projects/ofx-engine,ofx-engine,feature/parser-banco-inter,2026-05-20T10:00:00Z,2026-05-20T10:45:00Z,450000,120000,80000,0,,
+sess_002,codex,gpt-5.5-codex,/Users/clayton/projects/ofx-engine,ofx-engine,feature/parser-banco-inter,2026-05-21T14:00:00Z,2026-05-21T15:10:00Z,700000,220000,250000,50000,,
+sess_003,claude_code,claude-sonnet-4.5,/Users/clayton/projects/ofx-engine,ofx-engine,refactor/ocr-pipeline,2026-05-22T09:00:00Z,2026-05-22T12:30:00Z,,,,,8900000,31.88

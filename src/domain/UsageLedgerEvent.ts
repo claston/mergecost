@@ -1,0 +1,30 @@
+export interface UsageLedgerEvent {
+  eventId: string;
+  eventType: "ai_usage_session";
+  source: "codex_local_log" | "manual" | "unknown";
+  importedAt: string;
+  usageStartedAt: string;
+  usageEndedAt?: string;
+  usageDate: string;
+  developerId: string;
+  provider: "openai" | "anthropic" | "google" | "github" | "unknown";
+  tool: "codex" | "claude_code" | "cursor" | "copilot" | "gemini" | "unknown";
+  model?: string;
+  modelSource: "provider_log" | "user_config" | "inferred" | "unknown";
+  modelConfidence: "high" | "medium" | "low" | "unknown";
+  sessionId: string;
+  sourceFile?: string;
+  sourceRecordOffset?: number;
+  repoPath?: string;
+  repoName?: string;
+  project?: string;
+  costCenter?: string;
+  client?: string;
+  inputTokens: number;
+  cachedInputTokens: number;
+  outputTokens: number;
+  reasoningOutputTokens: number;
+  totalTokens: number;
+  usageConfidence: "high" | "medium" | "low";
+  notes?: string[];
+}

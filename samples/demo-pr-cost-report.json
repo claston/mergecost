@@ -1,0 +1,82 @@
+{
+  "generatedAt": "2026-05-28T12:00:00.000Z",
+  "since": "30d",
+  "repository": "demo/mergecost",
+  "totalSessions": 14,
+  "totalTokens": 15720000,
+  "totalEstimatedCostUsd": 182.4,
+  "assignedSessions": 11,
+  "unassignedSessions": 3,
+  "assignedEstimatedCostUsd": 170.2,
+  "unassignedEstimatedCostUsd": 12.2,
+  "mergedPrs": 4,
+  "openPrs": 2,
+  "closedUnmergedPrs": 2,
+  "costPerMergedPr": 14.75,
+  "unmergedAiSpend": 74.1,
+  "warnings": [],
+  "pullRequests": [
+    {
+      "pullRequest": {
+        "provider": "github",
+        "owner": "demo",
+        "repo": "mergecost",
+        "number": 187,
+        "title": "Refatoracao OCR",
+        "authorLogin": "clayton",
+        "headBranch": "refactor/ocr-pipeline",
+        "baseBranch": "main",
+        "status": "closed_unmerged",
+        "createdAt": "2026-05-21T10:00:00Z",
+        "updatedAt": "2026-05-23T18:00:00Z",
+        "closedAt": "2026-05-23T18:00:00Z",
+        "additions": 300,
+        "deletions": 180,
+        "changedFiles": 4,
+        "url": "https://github.com/demo/mergecost/pull/187"
+      },
+      "sessions": [],
+      "sessionsCount": 3,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "cacheTokens": 0,
+      "reasoningTokens": 0,
+      "totalTokens": 8900000,
+      "estimatedCostUsd": 31.88,
+      "attributionConfidence": "high",
+      "reasons": [
+        "high AI spend on PR closed without merge"
+      ]
+    },
+    {
+      "pullRequest": {
+        "provider": "github",
+        "owner": "demo",
+        "repo": "mergecost",
+        "number": 184,
+        "title": "Parser Banco Inter",
+        "authorLogin": "maria",
+        "headBranch": "feature/parser-banco-inter",
+        "baseBranch": "main",
+        "status": "merged",
+        "createdAt": "2026-05-20T10:00:00Z",
+        "updatedAt": "2026-05-21T19:00:00Z",
+        "mergedAt": "2026-05-21T19:00:00Z",
+        "additions": 420,
+        "deletions": 110,
+        "changedFiles": 9,
+        "url": "https://github.com/demo/mergecost/pull/184"
+      },
+      "sessions": [],
+      "sessionsCount": 2,
+      "inputTokens": 1150000,
+      "outputTokens": 340000,
+      "cacheTokens": 330000,
+      "reasoningTokens": 50000,
+      "totalTokens": 1870000,
+      "estimatedCostUsd": 6.78,
+      "attributionConfidence": "high",
+      "reasons": []
+    }
+  ]
+}

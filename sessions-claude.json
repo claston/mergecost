@@ -1,0 +1,30 @@
+[
+  {
+    "id": "claude_code_claude1",
+    "provider": "claude_code",
+    "model": "claude-sonnet-4.5",
+    "repoPath": "/Users/clayton/projects/ofx-engine",
+    "repoName": "ofx-engine",
+    "startedAt": "2026-05-20T10:00:00Z",
+    "inputTokens": 1000,
+    "outputTokens": 500,
+    "cacheTokens": 200,
+    "reasoningTokens": 0,
+    "totalTokens": 1700,
+    "estimatedCostUsd": 0.010559999999999998
+  },
+  {
+    "id": "claude_code_claude2",
+    "provider": "claude_code",
+    "model": "claude-sonnet-4.5",
+    "repoPath": "/Users/clayton/projects/ofx-engine",
+    "repoName": "ofx-engine",
+    "startedAt": "2026-05-20T11:00:00Z",
+    "inputTokens": 2000,
+    "outputTokens": 700,
+    "cacheTokens": 0,
+    "reasoningTokens": 0,
+    "totalTokens": 2700,
+    "estimatedCostUsd": 0.0165
+  }
+]

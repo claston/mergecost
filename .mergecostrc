@@ -1,0 +1,16 @@
+{
+  "defaultSince": "14d",
+  "defaultOutputDir": ".mergecost",
+  "github": {
+    "repo": "",
+    "tokenEnv": "GITHUB_TOKEN"
+  },
+  "dashboard": {
+    "port": 4317,
+    "open": true
+  },
+  "privacy": {
+    "metadataOnly": true,
+    "telemetry": false
+  }
+}

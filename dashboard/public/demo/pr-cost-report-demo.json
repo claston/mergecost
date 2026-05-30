@@ -1,0 +1,52 @@
+{
+  "repository": "demo/mergecost",
+  "totalEstimatedCostUsd": 182.4,
+  "assignedEstimatedCostUsd": 170.2,
+  "unassignedEstimatedCostUsd": 12.2,
+  "totalSessions": 42,
+  "mergedPrs": 4,
+  "openPrs": 2,
+  "closedUnmergedPrs": 2,
+  "costPerMergedPr": 14.75,
+  "unmergedAiSpend": 74.1,
+  "unassignedSessions": 3,
+  "warnings": [],
+  "pullRequests": [
+    {
+      "pullRequest": {
+        "number": 187,
+        "title": "Refatoracao OCR",
+        "status": "closed_unmerged",
+        "authorLogin": "clayton",
+        "headBranch": "refactor/ocr-pipeline",
+        "changedFiles": 4,
+        "additions": 300,
+        "deletions": 180,
+        "url": "https://github.com/demo/mergecost/pull/187"
+      },
+      "sessionsCount": 8,
+      "totalTokens": 8900000,
+      "estimatedCostUsd": 31.88,
+      "attributionConfidence": "high",
+      "reasons": ["high AI spend on PR closed without merge"]
+    },
+    {
+      "pullRequest": {
+        "number": 184,
+        "title": "Parser Banco Inter",
+        "status": "merged",
+        "authorLogin": "maria",
+        "headBranch": "feature/parser-banco-inter",
+        "changedFiles": 9,
+        "additions": 420,
+        "deletions": 110,
+        "url": "https://github.com/demo/mergecost/pull/184"
+      },
+      "sessionsCount": 6,
+      "totalTokens": 1820000,
+      "estimatedCostUsd": 6.42,
+      "attributionConfidence": "high",
+      "reasons": []
+    }
+  ]
+}

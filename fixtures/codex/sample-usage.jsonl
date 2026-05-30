@@ -1,0 +1,2 @@
+{"session_id":"codex1","model":"gpt-5.5-codex","cwd":"/Users/clayton/projects/ofx-engine","timestamp":"2026-05-20T12:00:00Z","usage":{"input_tokens":3000,"output_tokens":900,"reasoning_tokens":400}}
+{"id":"codex2","model":"gpt-5.5-codex","repo_path":"/Users/clayton/projects/ofx-engine","started_at":"2026-05-20T13:00:00Z","input_tokens":4000,"output_tokens":1000}

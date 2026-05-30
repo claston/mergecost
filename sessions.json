@@ -1,0 +1,28 @@
+[
+  {
+    "id": "claude_code_sess_001",
+    "provider": "claude_code",
+    "repoName": "ofx-engine",
+    "branch": "feature/parser",
+    "startedAt": "2026-05-20T10:00:00Z",
+    "inputTokens": 1000,
+    "outputTokens": 500,
+    "cacheTokens": 0,
+    "reasoningTokens": 0,
+    "totalTokens": 1500,
+    "estimatedCostUsd": 0.010499999999999999
+  },
+  {
+    "id": "codex_sess_002",
+    "provider": "codex",
+    "repoName": "ofx-engine",
+    "branch": "feature/parser",
+    "startedAt": "2026-05-20T11:00:00Z",
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "cacheTokens": 0,
+    "reasoningTokens": 0,
+    "totalTokens": 5000,
+    "estimatedCostUsd": 0.02
+  }
+]

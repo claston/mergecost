@@ -1,0 +1,32 @@
+[
+  {
+    "id": "demo_001",
+    "provider": "claude_code",
+    "repoName": "mergecost",
+    "branch": "feature/parser-banco-inter",
+    "startedAt": "2026-05-20T10:00:00Z",
+    "inputTokens": 450000,
+    "outputTokens": 120000,
+    "cacheTokens": 80000
+  },
+  {
+    "id": "demo_002",
+    "provider": "codex",
+    "repoName": "mergecost",
+    "branch": "feature/parser-banco-inter",
+    "startedAt": "2026-05-21T14:00:00Z",
+    "inputTokens": 700000,
+    "outputTokens": 220000,
+    "cacheTokens": 250000,
+    "reasoningTokens": 50000
+  },
+  {
+    "id": "demo_003",
+    "provider": "claude_code",
+    "repoName": "mergecost",
+    "branch": "refactor/ocr-pipeline",
+    "startedAt": "2026-05-22T09:00:00Z",
+    "totalTokens": 8900000,
+    "estimatedCostUsd": 31.88
+  }
+]

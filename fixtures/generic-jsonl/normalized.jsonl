@@ -1,0 +1,2 @@
+{"id":"sess_001","provider":"claude_code","repoName":"ofx-engine","branch":"feature/parser","startedAt":"2026-05-20T10:00:00Z","inputTokens":1000,"outputTokens":500}
+{"id":"sess_002","provider":"codex","repoName":"ofx-engine","branch":"feature/parser","startedAt":"2026-05-20T11:00:00Z","totalTokens":5000,"estimatedCostUsd":0.02}

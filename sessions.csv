@@ -1,0 +1,3 @@
+id,provider,model,repoPath,repoName,branch,startedAt,endedAt,inputTokens,outputTokens,cacheTokens,reasoningTokens,totalTokens,estimatedCostUsd
+claude_code_abc,claude_code,claude-sonnet-4.5,/Users/clayton/projects/ofx-engine,ofx-engine,,2026-05-20T10:00:00Z,,1000,500,100,0,1600,0.01053
+codex_def,codex,gpt-5.5-codex,/Users/clayton/projects/ofx-engine,ofx-engine,,2026-05-20T12:00:00Z,,2000,700,0,300,3000,0.012499999999999999

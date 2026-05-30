@@ -1,0 +1,42 @@
+[
+  {
+    "id": "sess_001",
+    "provider": "claude_code",
+    "model": "claude-sonnet-4.5",
+    "repoPath": "/Users/clayton/projects/ofx-engine",
+    "repoName": "ofx-engine",
+    "branch": "feature/parser-banco-inter",
+    "startedAt": "2026-05-20T10:00:00Z",
+    "endedAt": "2026-05-20T10:45:00Z",
+    "inputTokens": 450000,
+    "outputTokens": 120000,
+    "cacheTokens": 80000,
+    "reasoningTokens": 0
+  },
+  {
+    "id": "sess_002",
+    "provider": "codex",
+    "model": "gpt-5.5-codex",
+    "repoPath": "/Users/clayton/projects/ofx-engine",
+    "repoName": "ofx-engine",
+    "branch": "feature/parser-banco-inter",
+    "startedAt": "2026-05-21T14:00:00Z",
+    "endedAt": "2026-05-21T15:10:00Z",
+    "inputTokens": 700000,
+    "outputTokens": 220000,
+    "cacheTokens": 250000,
+    "reasoningTokens": 50000
+  },
+  {
+    "id": "sess_003",
+    "provider": "claude_code",
+    "model": "claude-sonnet-4.5",
+    "repoPath": "/Users/clayton/projects/ofx-engine",
+    "repoName": "ofx-engine",
+    "branch": "refactor/ocr-pipeline",
+    "startedAt": "2026-05-22T09:00:00Z",
+    "endedAt": "2026-05-22T12:30:00Z",
+    "totalTokens": 8900000,
+    "estimatedCostUsd": 31.88
+  }
+]

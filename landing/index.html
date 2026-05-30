@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MergeCost - AI cost per pull request</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <p class="eyebrow">Private Pilot</p>
+        <h1>AI cost per pull request.</h1>
+        <p class="sub">
+          MergeCost helps engineering teams understand how much AI coding tools cost per PR, repo and branch - locally, without uploading code or prompts.
+        </p>
+        <div class="actions">
+          <a href="#pilot" class="btn">Join private pilot</a>
+          <a href="#demo" class="btn ghost">View demo flow</a>
+        </div>
+      </section>
+
+      <section>
+        <h2>Your AI coding bill is growing</h2>
+        <p>
+          Most teams can see token usage. Few can answer which pull requests caused the spend.
+        </p>
+      </section>
+
+      <section>
+        <h2>How it works</h2>
+        <ol>
+          <li>Import local AI usage metadata</li>
+          <li>Map spend to GitHub PR metadata</li>
+          <li>Generate PR cost report</li>
+          <li>Review in local dashboard</li>
+        </ol>
+      </section>
+
+      <section id="demo">
+        <h2>Demo report example</h2>
+        <table>
+          <thead>
+            <tr><th>PR</th><th>Status</th><th>AI spend</th><th>Tokens</th><th>Confidence</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>#187 Refatoracao OCR</td><td>closed_unmerged</td><td>US$ 31.88</td><td>8.9M</td><td>high</td></tr>
+            <tr><td>#184 Parser Banco Inter</td><td>merged</td><td>US$ 6.42</td><td>1.8M</td><td>high</td></tr>
+            <tr><td>#190 Ajuste OFX</td><td>open</td><td>US$ 12.10</td><td>3.2M</td><td>medium</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Privacy-first</h2>
+        <ul>
+          <li>Runs locally</li>
+          <li>No code, prompt, or model-response upload</li>
+          <li>No telemetry by default</li>
+          <li>Dashboard processes files in your browser</li>
+        </ul>
+      </section>
+
+      <section id="pilot">
+        <h2>Join private pilot</h2>
+        <p>Share your details and use case to join the next pilot cycle.</p>
+      </section>
+    </main>
+  </body>
+</html>

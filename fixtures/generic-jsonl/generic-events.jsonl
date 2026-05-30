@@ -1,0 +1,2 @@
+{"session_id":"abc","tool":"claude_code","model":"claude-sonnet-4.5","cwd":"/Users/clayton/projects/ofx-engine","timestamp":"2026-05-20T10:00:00Z","usage":{"input_tokens":1000,"output_tokens":500,"cache_tokens":100}}
+{"session_id":"def","tool":"codex","model":"gpt-5.5-codex","cwd":"/Users/clayton/projects/ofx-engine","timestamp":"2026-05-20T12:00:00Z","usage":{"input_tokens":2000,"output_tokens":700,"reasoning_tokens":300}}
