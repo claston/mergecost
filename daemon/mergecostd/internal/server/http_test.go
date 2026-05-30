@@ -63,4 +63,18 @@ func TestReportsUsageEndpoint(t *testing.T) {
 	if w.Code != http.StatusOK {
 		t.Fatalf("expected 200, got %d body=%s", w.Code, w.Body.String())
 	}
+	var body map[string]any
+	if err := json.Unmarshal(w.Body.Bytes(), &body); err != nil {
+		t.Fatal(err)
+	}
+	totals, ok := body["totals"].(map[string]any)
+	if !ok {
+		t.Fatalf("expected totals object, got %T", body["totals"])
+	}
+	if totals["inputTokens"] != float64(10) {
+		t.Fatalf("expected inputTokens=10 got %v", totals["inputTokens"])
+	}
+	if totals["outputTokens"] != float64(20) {
+		t.Fatalf("expected outputTokens=20 got %v", totals["outputTokens"])
+	}
 }

@@ -37,15 +37,15 @@ func (a *App) Handler() http.Handler {
 	})
 	mux.HandleFunc("/reports/today", func(w http.ResponseWriter, _ *http.Request) {
 		day := time.Now().UTC().Format("2006-01-02")
-		total, groups, err := a.Store.ReportToday(day)
+		totals, groups, err := a.Store.ReportToday(day)
 		if err != nil {
 			writeJSON(w, http.StatusInternalServerError, map[string]any{"error": err.Error()})
 			return
 		}
 		writeJSON(w, http.StatusOK, map[string]any{
-			"period":      "today",
-			"totalTokens": total,
-			"groups":      groups,
+			"period": "today",
+			"totals": totals,
+			"groups": groups,
 		})
 	})
 	mux.HandleFunc("/reports/usage", func(w http.ResponseWriter, r *http.Request) {
@@ -58,18 +58,18 @@ func (a *App) Handler() http.Handler {
 			return
 		}
 		groupBy := ledger.ParseGroupByParam(r.URL.Query().Get("groupBy"))
-		total, groups, err := a.Store.ReportUsage(from, to, groupBy)
+		totals, groups, err := a.Store.ReportUsage(from, to, groupBy)
 		if err != nil {
 			writeJSON(w, http.StatusInternalServerError, map[string]any{"error": err.Error()})
 			return
 		}
 		writeJSON(w, http.StatusOK, map[string]any{
-			"period":      "custom",
-			"from":        from,
-			"to":          to,
-			"groupBy":     groupBy,
-			"totalTokens": total,
-			"groups":      groups,
+			"period":  "custom",
+			"from":    from,
+			"to":      to,
+			"groupBy": groupBy,
+			"totals":  totals,
+			"groups":  groups,
 		})
 	})
 	return mux

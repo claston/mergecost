@@ -50,6 +50,25 @@ go run ./cmd/mergecostd scan-now
 go run ./cmd/mergecostd serve --port 4137
 ```
 
+## Windows Installer (MSI)
+
+A first MSI packaging scaffold is available at:
+
+```text
+packaging/windows
+```
+
+See:
+
+- `packaging/windows/README.md`
+- `packaging/windows/build-msi.ps1`
+
+Service-enabled MSI can be generated with:
+
+```powershell
+.\packaging\windows\build-msi.ps1 -Version 0.1.0 -InstallService
+```
+
 ## Privacy
 
 The daemon stores metadata only:

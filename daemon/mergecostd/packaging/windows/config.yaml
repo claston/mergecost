@@ -1,0 +1,12 @@
+developer_id: machine
+database_path: C:\ProgramData\MergeCost\data\mergecost.db
+codex:
+  sessions_path: C:\Users\erica\.codex\sessions
+scan:
+  interval_seconds: 300
+server:
+  host: 127.0.0.1
+  port: 4137
+privacy:
+  metadata_only: true
+

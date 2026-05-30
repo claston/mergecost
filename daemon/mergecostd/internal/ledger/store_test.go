@@ -82,12 +82,18 @@ func TestReportUsageGrouped(t *testing.T) {
 		}
 	}
 
-	total, groups, err := store.ReportUsage("2026-05-29", "2026-05-29", []string{"repo", "model"})
+	totals, groups, err := store.ReportUsage("2026-05-29", "2026-05-29", []string{"repo", "model"})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if total != 55 {
-		t.Fatalf("expected total 55, got %d", total)
+	if totals.TotalTokens != 55 {
+		t.Fatalf("expected total 55, got %d", totals.TotalTokens)
+	}
+	if totals.InputTokens != 25 {
+		t.Fatalf("expected input 25, got %d", totals.InputTokens)
+	}
+	if totals.OutputTokens != 30 {
+		t.Fatalf("expected output 30, got %d", totals.OutputTokens)
 	}
 	if len(groups) != 2 {
 		t.Fatalf("expected 2 groups, got %d", len(groups))

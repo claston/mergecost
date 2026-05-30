@@ -1,0 +1,12 @@
+developer_id: your-dev-id
+database_path: C:\Users\%USERNAME%\.mergecost\mergecost.db
+codex:
+  sessions_path: C:\Users\%USERNAME%\.codex\sessions
+scan:
+  interval_seconds: 300
+server:
+  host: 127.0.0.1
+  port: 4137
+privacy:
+  metadata_only: true
+

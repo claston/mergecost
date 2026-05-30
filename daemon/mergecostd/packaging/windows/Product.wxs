@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package
+    Name="MergeCost Daemon"
+    Manufacturer="MergeCost"
+    Version="$(var.Version)"
+    UpgradeCode="A242CC40-5A2C-47E6-8A61-D51A6B8859BD"
+    InstallerVersion="500"
+    Compressed="yes"
+    Scope="perMachine">
+
+    <MajorUpgrade DowngradeErrorMessage="A newer version of MergeCost Daemon is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="MergeCost">
+        <Component Id="cmpMergecostdExe" Guid="E97E61FA-3918-442D-830D-FA4B722B21E8">
+          <File Id="filMergecostdExe" Source="$(var.SourceDir)\mergecostd.exe" KeyPath="yes" />
+<?if $(var.InstallService) = 1 ?>
+          <ServiceInstall
+            Id="svcMergecostdInstall"
+            Name="MergeCostDaemon"
+            DisplayName="MergeCost Daemon"
+            Description="Local metadata-only daemon for MergeCost usage ingestion."
+            Type="ownProcess"
+            Start="demand"
+            ErrorControl="normal"
+            Account="LocalSystem"
+            Vital="yes"
+            Arguments='serve --config "C:\ProgramData\MergeCost\config.yaml"' />
+          <ServiceControl
+            Id="svcMergecostdControl"
+            Name="MergeCostDaemon"
+            Start="install"
+            Stop="both"
+            Remove="uninstall"
+            Wait="yes" />
+<?endif?>
+        </Component>
+      </Directory>
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramDataFolder">
+      <Directory Id="DATADIR" Name="MergeCost">
+        <Component Id="cmpConfigSample" Guid="558FF87B-713D-4E79-9F44-16986C4D473A">
+          <File
+            Id="filConfigSample"
+            Source="$(var.SourceDir)\config.yaml.sample"
+            Name="config.yaml.sample"
+            KeyPath="yes" />
+        </Component>
+        <Component Id="cmpConfigDefault" Guid="E95CD677-93C0-43FB-9CFA-1488173CA894">
+          <File
+            Id="filConfigDefault"
+            Source="$(var.SourceDir)\config.yaml"
+            Name="config.yaml"
+            KeyPath="yes" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+
+    <Feature Id="MainFeature" Title="MergeCost Daemon" Level="1">
+      <ComponentRef Id="cmpMergecostdExe" />
+      <ComponentRef Id="cmpConfigSample" />
+      <ComponentRef Id="cmpConfigDefault" />
+    </Feature>
+  </Package>
+</Wix>

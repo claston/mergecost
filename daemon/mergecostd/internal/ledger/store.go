@@ -57,16 +57,33 @@ ON CONFLICT(source, source_file) DO UPDATE SET
 }
 
 type TodayGroup struct {
-	RepoName    string `json:"repoName"`
-	Model       string `json:"model"`
-	TotalTokens int64  `json:"totalTokens"`
-	Sessions    int64  `json:"sessions"`
+	RepoName              string `json:"repoName"`
+	Model                 string `json:"model"`
+	InputTokens           int64  `json:"inputTokens"`
+	CachedInputTokens     int64  `json:"cachedInputTokens"`
+	OutputTokens          int64  `json:"outputTokens"`
+	ReasoningOutputTokens int64  `json:"reasoningOutputTokens"`
+	TotalTokens           int64  `json:"totalTokens"`
+	Sessions              int64  `json:"sessions"`
 }
 
 type UsageGroup struct {
-	GroupValues map[string]string `json:"groupValues"`
-	TotalTokens int64             `json:"totalTokens"`
-	Sessions    int64             `json:"sessions"`
+	GroupValues           map[string]string `json:"groupValues"`
+	InputTokens           int64             `json:"inputTokens"`
+	CachedInputTokens     int64             `json:"cachedInputTokens"`
+	OutputTokens          int64             `json:"outputTokens"`
+	ReasoningOutputTokens int64             `json:"reasoningOutputTokens"`
+	TotalTokens           int64             `json:"totalTokens"`
+	Sessions              int64             `json:"sessions"`
+}
+
+type UsageTotals struct {
+	InputTokens           int64 `json:"inputTokens"`
+	CachedInputTokens     int64 `json:"cachedInputTokens"`
+	OutputTokens          int64 `json:"outputTokens"`
+	ReasoningOutputTokens int64 `json:"reasoningOutputTokens"`
+	TotalTokens           int64 `json:"totalTokens"`
+	Sessions              int64 `json:"sessions"`
 }
 
 var allowedGroupByColumns = map[string]string{
@@ -100,33 +117,52 @@ func ParseGroupByParam(v string) []string {
 	return out
 }
 
-func (s *Store) ReportToday(day string) (int64, []TodayGroup, error) {
+func (s *Store) ReportToday(day string) (UsageTotals, []TodayGroup, error) {
 	rows, err := s.DB.Query(`
 SELECT COALESCE(repo_name, 'unknown') repo_name, COALESCE(model, 'unknown') model,
-       SUM(total_tokens) total_tokens, COUNT(*) sessions
+       SUM(input_tokens) input_tokens,
+       SUM(cached_input_tokens) cached_input_tokens,
+       SUM(output_tokens) output_tokens,
+       SUM(reasoning_output_tokens) reasoning_output_tokens,
+       SUM(total_tokens) total_tokens,
+       COUNT(*) sessions
 FROM usage_events
 WHERE usage_date = ?
 GROUP BY repo_name, model
 ORDER BY total_tokens DESC`, day)
 	if err != nil {
-		return 0, nil, err
+		return UsageTotals{}, nil, err
 	}
 	defer rows.Close()
 
 	var groups []TodayGroup
-	var total int64
+	var totals UsageTotals
 	for rows.Next() {
 		var g TodayGroup
-		if err := rows.Scan(&g.RepoName, &g.Model, &g.TotalTokens, &g.Sessions); err != nil {
-			return 0, nil, err
+		if err := rows.Scan(
+			&g.RepoName,
+			&g.Model,
+			&g.InputTokens,
+			&g.CachedInputTokens,
+			&g.OutputTokens,
+			&g.ReasoningOutputTokens,
+			&g.TotalTokens,
+			&g.Sessions,
+		); err != nil {
+			return UsageTotals{}, nil, err
 		}
-		total += g.TotalTokens
+		totals.InputTokens += g.InputTokens
+		totals.CachedInputTokens += g.CachedInputTokens
+		totals.OutputTokens += g.OutputTokens
+		totals.ReasoningOutputTokens += g.ReasoningOutputTokens
+		totals.TotalTokens += g.TotalTokens
+		totals.Sessions += g.Sessions
 		groups = append(groups, g)
 	}
-	return total, groups, rows.Err()
+	return totals, groups, rows.Err()
 }
 
-func (s *Store) ReportUsage(from, to string, groupBy []string) (int64, []UsageGroup, error) {
+func (s *Store) ReportUsage(from, to string, groupBy []string) (UsageTotals, []UsageGroup, error) {
 	selectCols := make([]string, 0, len(groupBy))
 	groupCols := make([]string, 0, len(groupBy))
 	for _, key := range groupBy {
@@ -147,39 +183,63 @@ FROM usage_events
 WHERE usage_date >= ? AND usage_date <= ?
 GROUP BY %s
 ORDER BY total_tokens DESC`, strings.Join(selectCols, ", "), strings.Join(groupCols, ", "))
+	query = strings.Replace(query, "SUM(total_tokens) AS total_tokens, COUNT(*) AS sessions",
+		`SUM(input_tokens) AS input_tokens,
+       SUM(cached_input_tokens) AS cached_input_tokens,
+       SUM(output_tokens) AS output_tokens,
+       SUM(reasoning_output_tokens) AS reasoning_output_tokens,
+       SUM(total_tokens) AS total_tokens,
+       COUNT(*) AS sessions`, 1)
 	rows, err := s.DB.Query(query, from, to)
 	if err != nil {
-		return 0, nil, err
+		return UsageTotals{}, nil, err
 	}
 	defer rows.Close()
 
 	var (
-		total  int64
+		totals UsageTotals
 		groups []UsageGroup
 	)
 	for rows.Next() {
 		valueHolders := make([]sql.NullString, len(groupCols))
-		scanArgs := make([]any, 0, len(groupCols)+2)
+		scanArgs := make([]any, 0, len(groupCols)+6)
 		for i := range valueHolders {
 			scanArgs = append(scanArgs, &valueHolders[i])
 		}
-		var gt, sessions int64
-		scanArgs = append(scanArgs, &gt, &sessions)
+		var gt UsageTotals
+		scanArgs = append(
+			scanArgs,
+			&gt.InputTokens,
+			&gt.CachedInputTokens,
+			&gt.OutputTokens,
+			&gt.ReasoningOutputTokens,
+			&gt.TotalTokens,
+			&gt.Sessions,
+		)
 		if err := rows.Scan(scanArgs...); err != nil {
-			return 0, nil, err
+			return UsageTotals{}, nil, err
 		}
 		groupValues := map[string]string{}
 		for i, col := range groupCols {
 			groupValues[col] = valueHolders[i].String
 		}
 		groups = append(groups, UsageGroup{
-			GroupValues: groupValues,
-			TotalTokens: gt,
-			Sessions:    sessions,
+			GroupValues:           groupValues,
+			InputTokens:           gt.InputTokens,
+			CachedInputTokens:     gt.CachedInputTokens,
+			OutputTokens:          gt.OutputTokens,
+			ReasoningOutputTokens: gt.ReasoningOutputTokens,
+			TotalTokens:           gt.TotalTokens,
+			Sessions:              gt.Sessions,
 		})
-		total += gt
+		totals.InputTokens += gt.InputTokens
+		totals.CachedInputTokens += gt.CachedInputTokens
+		totals.OutputTokens += gt.OutputTokens
+		totals.ReasoningOutputTokens += gt.ReasoningOutputTokens
+		totals.TotalTokens += gt.TotalTokens
+		totals.Sessions += gt.Sessions
 	}
-	return total, groups, rows.Err()
+	return totals, groups, rows.Err()
 }
 
 const schemaSQL = `
