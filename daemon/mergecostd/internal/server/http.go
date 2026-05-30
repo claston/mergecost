@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"net/http"
+	"strings"
 	"time"
 
 	"mergecost/daemon/mergecostd/internal/ledger"
@@ -47,6 +48,30 @@ func (a *App) Handler() http.Handler {
 			"groups":      groups,
 		})
 	})
+	mux.HandleFunc("/reports/usage", func(w http.ResponseWriter, r *http.Request) {
+		from := strings.TrimSpace(r.URL.Query().Get("from"))
+		to := strings.TrimSpace(r.URL.Query().Get("to"))
+		if from == "" || to == "" {
+			writeJSON(w, http.StatusBadRequest, map[string]any{
+				"error": "from and to are required in YYYY-MM-DD",
+			})
+			return
+		}
+		groupBy := ledger.ParseGroupByParam(r.URL.Query().Get("groupBy"))
+		total, groups, err := a.Store.ReportUsage(from, to, groupBy)
+		if err != nil {
+			writeJSON(w, http.StatusInternalServerError, map[string]any{"error": err.Error()})
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{
+			"period":      "custom",
+			"from":        from,
+			"to":          to,
+			"groupBy":     groupBy,
+			"totalTokens": total,
+			"groups":      groups,
+		})
+	})
 	return mux
 }
 
@@ -69,4 +94,3 @@ func writeJSON(w http.ResponseWriter, status int, payload any) {
 	w.WriteHeader(status)
 	_ = json.NewEncoder(w).Encode(payload)
 }
-

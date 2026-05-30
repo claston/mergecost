@@ -2,6 +2,8 @@ package ledger
 
 import (
 	"database/sql"
+	"fmt"
+	"strings"
 	"time"
 
 	"mergecost/daemon/mergecostd/internal/codex"
@@ -61,6 +63,43 @@ type TodayGroup struct {
 	Sessions    int64  `json:"sessions"`
 }
 
+type UsageGroup struct {
+	GroupValues map[string]string `json:"groupValues"`
+	TotalTokens int64             `json:"totalTokens"`
+	Sessions    int64             `json:"sessions"`
+}
+
+var allowedGroupByColumns = map[string]string{
+	"developer": "COALESCE(developer_id, 'unknown')",
+	"repo":      "COALESCE(repo_name, 'unknown')",
+	"project":   "COALESCE(project, 'unmapped')",
+	"model":     "COALESCE(model, 'unknown')",
+	"day":       "COALESCE(usage_date, 'unknown')",
+	"provider":  "COALESCE(provider, 'unknown')",
+	"tool":      "COALESCE(tool, 'unknown')",
+}
+
+func ParseGroupByParam(v string) []string {
+	if strings.TrimSpace(v) == "" {
+		return []string{"repo", "model"}
+	}
+	parts := strings.Split(v, ",")
+	out := make([]string, 0, len(parts))
+	for _, p := range parts {
+		k := strings.TrimSpace(strings.ToLower(p))
+		if k == "" {
+			continue
+		}
+		if _, ok := allowedGroupByColumns[k]; ok {
+			out = append(out, k)
+		}
+	}
+	if len(out) == 0 {
+		return []string{"repo", "model"}
+	}
+	return out
+}
+
 func (s *Store) ReportToday(day string) (int64, []TodayGroup, error) {
 	rows, err := s.DB.Query(`
 SELECT COALESCE(repo_name, 'unknown') repo_name, COALESCE(model, 'unknown') model,
@@ -83,6 +122,62 @@ ORDER BY total_tokens DESC`, day)
 		}
 		total += g.TotalTokens
 		groups = append(groups, g)
+	}
+	return total, groups, rows.Err()
+}
+
+func (s *Store) ReportUsage(from, to string, groupBy []string) (int64, []UsageGroup, error) {
+	selectCols := make([]string, 0, len(groupBy))
+	groupCols := make([]string, 0, len(groupBy))
+	for _, key := range groupBy {
+		col, ok := allowedGroupByColumns[key]
+		if !ok {
+			continue
+		}
+		selectCols = append(selectCols, fmt.Sprintf("%s AS %s", col, key))
+		groupCols = append(groupCols, key)
+	}
+	if len(selectCols) == 0 {
+		selectCols = append(selectCols, "COALESCE(repo_name, 'unknown') AS repo")
+		groupCols = append(groupCols, "repo")
+	}
+	query := fmt.Sprintf(`
+SELECT %s, SUM(total_tokens) AS total_tokens, COUNT(*) AS sessions
+FROM usage_events
+WHERE usage_date >= ? AND usage_date <= ?
+GROUP BY %s
+ORDER BY total_tokens DESC`, strings.Join(selectCols, ", "), strings.Join(groupCols, ", "))
+	rows, err := s.DB.Query(query, from, to)
+	if err != nil {
+		return 0, nil, err
+	}
+	defer rows.Close()
+
+	var (
+		total  int64
+		groups []UsageGroup
+	)
+	for rows.Next() {
+		valueHolders := make([]sql.NullString, len(groupCols))
+		scanArgs := make([]any, 0, len(groupCols)+2)
+		for i := range valueHolders {
+			scanArgs = append(scanArgs, &valueHolders[i])
+		}
+		var gt, sessions int64
+		scanArgs = append(scanArgs, &gt, &sessions)
+		if err := rows.Scan(scanArgs...); err != nil {
+			return 0, nil, err
+		}
+		groupValues := map[string]string{}
+		for i, col := range groupCols {
+			groupValues[col] = valueHolders[i].String
+		}
+		groups = append(groups, UsageGroup{
+			GroupValues: groupValues,
+			TotalTokens: gt,
+			Sessions:    sessions,
+		})
+		total += gt
 	}
 	return total, groups, rows.Err()
 }
@@ -133,10 +228,17 @@ CREATE TABLE IF NOT EXISTS settings (
   updated_at TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS sync_queue (
+  event_id TEXT PRIMARY KEY,
+  status TEXT NOT NULL,
+  attempts INTEGER NOT NULL DEFAULT 0,
+  last_attempt_at TEXT,
+  created_at TEXT NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS idx_usage_events_usage_date ON usage_events(usage_date);
 CREATE INDEX IF NOT EXISTS idx_usage_events_repo_name ON usage_events(repo_name);
 CREATE INDEX IF NOT EXISTS idx_usage_events_project ON usage_events(project);
 CREATE INDEX IF NOT EXISTS idx_usage_events_model ON usage_events(model);
 CREATE INDEX IF NOT EXISTS idx_usage_events_developer ON usage_events(developer_id);
 `
-

@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"database/sql"
 	"flag"
 	"fmt"
 	"os"
@@ -100,11 +101,16 @@ func runStatus(args []string) {
 	configPath := fs.String("config", config.DefaultConfigPath(), "Path to config yaml")
 	_ = fs.Parse(args)
 	cfg := mustConfig(*configPath)
+	store := mustStore(cfg.DatabasePath)
+	defer store.DB.Close()
 	fmt.Printf("version=%s\n", version)
 	fmt.Printf("config=%s\n", *configPath)
 	fmt.Printf("db=%s\n", cfg.DatabasePath)
 	fmt.Printf("codex_sessions=%s\n", cfg.Codex.SessionsPath)
 	fmt.Printf("server=%s:%d\n", cfg.Server.Host, cfg.Server.Port)
+	fmt.Printf("usage_events=%d\n", countRows(store.DB, "usage_events"))
+	fmt.Printf("import_checkpoints=%d\n", countRows(store.DB, "import_checkpoints"))
+	fmt.Printf("last_usage_date=%s\n", lastUsageDate(store.DB))
 }
 
 func mustConfig(path string) config.Config {
@@ -139,3 +145,17 @@ func fatal(err error) {
 	os.Exit(1)
 }
 
+func countRows(db *sql.DB, table string) int64 {
+	var count int64
+	_ = db.QueryRow(fmt.Sprintf("SELECT COUNT(*) FROM %s", table)).Scan(&count)
+	return count
+}
+
+func lastUsageDate(db *sql.DB) string {
+	var day sql.NullString
+	_ = db.QueryRow("SELECT MAX(usage_date) FROM usage_events").Scan(&day)
+	if !day.Valid {
+		return "none"
+	}
+	return day.String
+}

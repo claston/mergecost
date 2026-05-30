@@ -43,9 +43,16 @@ CREATE TABLE settings (
   updated_at TEXT NOT NULL
 );
 
+CREATE TABLE sync_queue (
+  event_id TEXT PRIMARY KEY,
+  status TEXT NOT NULL,
+  attempts INTEGER NOT NULL DEFAULT 0,
+  last_attempt_at TEXT,
+  created_at TEXT NOT NULL
+);
+
 CREATE INDEX idx_usage_events_usage_date ON usage_events(usage_date);
 CREATE INDEX idx_usage_events_repo_name ON usage_events(repo_name);
 CREATE INDEX idx_usage_events_project ON usage_events(project);
 CREATE INDEX idx_usage_events_model ON usage_events(model);
 CREATE INDEX idx_usage_events_developer ON usage_events(developer_id);
-

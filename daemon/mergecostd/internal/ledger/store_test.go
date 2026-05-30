@@ -53,3 +53,43 @@ func TestCheckpointUpsert(t *testing.T) {
 	}
 }
 
+func TestReportUsageGrouped(t *testing.T) {
+	conn, err := db.Open(":memory:")
+	if err != nil {
+		t.Fatal(err)
+	}
+	store := &Store{DB: conn}
+	if err := store.InitSchema(); err != nil {
+		t.Fatal(err)
+	}
+
+	now := time.Now().UTC().Format(time.RFC3339)
+	events := []*codex.UsageEvent{
+		{
+			ID: "e1", Source: "codex", SessionID: "s1", UsageStartedAt: "2026-05-29T10:00:00Z",
+			UsageDate: "2026-05-29", RepoName: "mergecost", Model: "gpt-5.3-codex",
+			InputTokens: 10, OutputTokens: 20, TotalTokens: 30, ImportedAt: now, CreatedAt: now,
+		},
+		{
+			ID: "e2", Source: "codex", SessionID: "s2", UsageStartedAt: "2026-05-29T11:00:00Z",
+			UsageDate: "2026-05-29", RepoName: "mergecost", Model: "gpt-5.5",
+			InputTokens: 15, OutputTokens: 10, TotalTokens: 25, ImportedAt: now, CreatedAt: now,
+		},
+	}
+	for _, ev := range events {
+		if _, err := store.InsertUsageEvent(ev); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	total, groups, err := store.ReportUsage("2026-05-29", "2026-05-29", []string{"repo", "model"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if total != 55 {
+		t.Fatalf("expected total 55, got %d", total)
+	}
+	if len(groups) != 2 {
+		t.Fatalf("expected 2 groups, got %d", len(groups))
+	}
+}

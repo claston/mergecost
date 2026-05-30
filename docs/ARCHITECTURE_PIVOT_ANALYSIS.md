@@ -321,8 +321,8 @@ Current status for Spec 009 acceptance bullets:
 
 - `docs/ARCHITECTURE_PIVOT_ANALYSIS.md` exists: DONE
 - analysis maps current project + gaps from Specs 001-008: DONE
-- `daemon/mergecostd` exists: PENDING
-- `go test ./...` in daemon: PENDING
-- `scan-now` import + SQLite + dedupe + local API + daemon README: PENDING
+- `daemon/mergecostd` exists: DONE
+- `go test ./...` in daemon: DONE
+- `scan-now` import + SQLite + dedupe + local API + daemon README: DONE
 
-This document intentionally completes only Etapa 1 (analysis), as requested.
+Implementation has now progressed beyond Etapa 1, and this status block reflects current completion.

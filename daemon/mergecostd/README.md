@@ -40,6 +40,7 @@ privacy:
 - `GET /health`
 - `POST /scan-now`
 - `GET /reports/today`
+- `GET /reports/usage?from=YYYY-MM-DD&to=YYYY-MM-DD&groupBy=repo,model`
 
 ## Development
 
@@ -56,4 +57,3 @@ The daemon stores metadata only:
 - session/model/repo/token counters/timestamps
 
 It does not persist prompt/response/code/diff contents.
-
